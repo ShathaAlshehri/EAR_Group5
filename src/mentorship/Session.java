@@ -5,13 +5,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Session {
-    private String status; // "Scheduled", "Cancelled", "Completed"
+    private String status; // (Scheduled, Cancelled, Completed)
     private String studentAttendance;
     private String mentorAttendance;
     
-    private MentorshipPair pair;    // MentorshipPair (1) has (*) Session
-    private AvailabilitySlot slot;  // Session (0..1) holds (1) AvailabilitySlot
-    private List<Strike> strikes;   // Session (1) causes (0..2) Strike
+    private MentorshipPair pair;    
+    private AvailabilitySlot slot;  
+    private List<Strike> strikes;   
     
     public Session(MentorshipPair pair, AvailabilitySlot slot) {
         this.pair = pair;
@@ -20,7 +20,34 @@ public class Session {
         this.strikes = new ArrayList<>();
     }
     public void recordAttendance(String studentAttendance, String mentorAttendance) {
-        throw new UnsupportedOperationException("TODO");
+        if (!"Scheduled".equals(status)) {
+            throw new IllegalStateException("Attendance can only be recorded for a scheduled session");
+        }
+        boolean studentValid = "Attended".equals(studentAttendance) || "Missed".equals(studentAttendance);
+        boolean mentorValid = "Attended".equals(mentorAttendance) || "Missed".equals(mentorAttendance);
+        if (!studentValid || !mentorValid) {
+            throw new IllegalArgumentException("Attendance must be \"Attended\" or \"Missed\"");
+        }
+
+        this.studentAttendance = studentAttendance;
+        this.mentorAttendance = mentorAttendance;
+        this.status = "Completed";
+
+        User[] participants = { pair.getStudent(), pair.getMentor() };
+        String[] outcomes = { studentAttendance, mentorAttendance };
+
+        for (int i = 0; i < participants.length; i++) {
+            if (outcomes[i].equals("Missed")) {
+                User user = participants[i];
+                Strike strike = new Strike(user, LocalDateTime.now());
+                strikes.add(strike);
+                user.getStrikes().add(strike);
+
+                if (user.getActiveStrikes() >= 3) {
+                    user.blockAccount();
+                }
+            }
+        }
     }
 
     public boolean canChange(LocalDateTime now) {
