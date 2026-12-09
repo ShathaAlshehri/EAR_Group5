@@ -6,7 +6,7 @@ import java.util.List;
 
 public class Strike {
     private LocalDateTime issueDate;
-    private String status; // "Active", "Removed"
+    private String status; //(active or removed)
     private User user;
     private List<Appeal> appeals;
     
@@ -17,8 +17,8 @@ public class Strike {
         this.appeals = new ArrayList<>();
     }
     
-    public void remove() {
-        throw new UnsupportedOperationException("TODO");
+    public void removeStrike() {
+        this.status = "Removed";
     }
 
     public LocalDateTime getIssueDate() {

@@ -4,9 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class User {
+    
     private int userID;
     private String name;
-    private String accountStatus; //e.g., "Active","Blocked"
+    private String accountStatus; //(active or blocked)
     
     private List<Strike> strikes;
 
@@ -17,16 +18,22 @@ public abstract class User {
         this.strikes = new ArrayList<>();
     }
     
-    public int getActiveStrikeCount() {
-        throw new UnsupportedOperationException("TODO");
+    public int getActiveStrikes() {
+        int count = 0;
+        for (Strike s : strikes) {
+            if (s.getStatus().equals("Active")) {
+                count++;
+            }
+        }
+        return count;
     }
 
-    public void block() {
-        throw new UnsupportedOperationException("TODO");
+    public void blockAccount() {
+        this.accountStatus = "Blocked";
     }
 
-    public void unblock() {
-        throw new UnsupportedOperationException("TODO");
+    public void unblockAccount() {
+       this.accountStatus = "Active";
     }
 
     public String getName() {
