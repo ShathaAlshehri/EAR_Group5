@@ -1,0 +1,20 @@
+--- 1. The mentor adds availability slots ---
+First slot added successfully.
+Second slot added successfully.
+
+--- 2. The mentor adds an overlapping slot ---
+The slot overlaps an existing slot.
+
+--- 3. The mentor adds a slot in the past ---
+Please select a future date and time.
+
+--- 4. The mentor enters an invalid time ---
+End time must be after start time.
+
+--- 5. The mentor views available slots ---
+Date: 2026-12-11, Start: 10:00, End: 11:00, Status: Available
+Date: 2026-12-11, Start: 12:00, End: 13:00, Status: Available
+
+--- 6. The mentor removes an available slot ---
+Slot removed: true
+Remaining available slots: 1
