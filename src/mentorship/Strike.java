@@ -9,14 +9,15 @@ public class Strike {
     private String status; //(active or removed)
     private User user;
     private List<Appeal> appeals;
-    
+
     public Strike(User user, LocalDateTime issueDate) {
         this.user = user;
         this.issueDate = issueDate;
         this.status = "Active";
         this.appeals = new ArrayList<>();
     }
-    
+
+    // only an approved appeal should call this
     public void removeStrike() {
         this.status = "Removed";
     }
@@ -40,6 +41,4 @@ public class Strike {
     public void setStatus(String status) {
         this.status = status;
     }
-    
-    
 }

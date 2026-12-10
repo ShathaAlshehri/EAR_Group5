@@ -1,0 +1,20 @@
+--- 1. The student misses 3 sessions ---
+Lama missed a session. Active strikes: 1, account: Active
+Lama missed a session. Active strikes: 2, account: Active
+Lama missed a session. Active strikes: 3, account: Blocked
+
+--- 2. The student appeals the first strike ---
+Lama sent an appeal: "I was in the hospital"
+Pending appeals: 1
+
+--- 3. The admin approves it ---
+Strike status: Removed
+Active strikes: 2, account: Active
+
+--- 4. The mentor misses a session and appeals, the admin rejects ---
+Dr. Huda missed a session. Active strikes: 1, account: Active
+Dr. Huda sent an appeal: "Traffic accident"
+Appeal status: Rejected, strike status: Active
+
+--- 5. An appeal with an empty reason ---
+Appeal not accepted: The appeal needs a reason.
