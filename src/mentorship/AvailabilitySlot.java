@@ -15,15 +15,15 @@ public class AvailabilitySlot {
         this.endTime = endTime;
         this.status = "Available";
     }
-    public boolean overlapsWith(AvailabilitySlot other) {
+    public boolean checkOverlap(AvailabilitySlot other) {
         throw new UnsupportedOperationException("TODO");
     }
 
-    public void markBooked() {
+    public void markSlotBooked() {
         throw new UnsupportedOperationException("TODO");
     }
 
-    public void release() {
+    public void releaseSlot() {
         throw new UnsupportedOperationException("TODO");
     }
 

@@ -31,25 +31,20 @@ public class Session {
 
         this.studentAttendance = studentAttendance;
         this.mentorAttendance = mentorAttendance;
+
+        issueStrikeIfMissed(pair.getStudent(), studentAttendance);
+        issueStrikeIfMissed(pair.getMentor(), mentorAttendance);
+
         this.status = "Completed";
 
-        User[] participants = { pair.getStudent(), pair.getMentor() };
-        String[] outcomes = { studentAttendance, mentorAttendance };
-
-        for (int i = 0; i < participants.length; i++) {
-            if (outcomes[i].equals("Missed")) {
-                User user = participants[i];
-                Strike strike = new Strike(user, LocalDateTime.now());
-                strikes.add(strike);
-                user.getStrikes().add(strike);
-
-                if (user.getActiveStrikes() >= 3) {
-                    user.blockAccount();
-                }
-            }
+    }
+    private void issueStrikeIfMissed(User user, String attendance) {
+        if ("Missed".equals(attendance)) {
+            Strike strike = new Strike(user, LocalDateTime.now());
+            strikes.add(strike);
+            user.receiveStrike(strike); // adds the strike and blocks the account at 3
         }
     }
-
     public boolean canChange(LocalDateTime now) {
         throw new UnsupportedOperationException("TODO");
     }
