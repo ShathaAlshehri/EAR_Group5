@@ -7,6 +7,8 @@ import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
+import org.junit.Before;
+import org.junit.Test;
 
 //Function 4: Strike Appeal and Review
 public class Function4Test {
@@ -18,7 +20,8 @@ public class Function4Test {
     MentorshipPair pair;
     Session session;
 
-    void setUp() {
+    @Before
+    public void setUp() {
         student = new Student(1, "Student", "IT", "3.5", "Learn Java");
         mentor = new Mentor(2, "Mentor", "Engineer", "Java");
         admin = new Administrator(3, "Admin");
@@ -123,20 +126,23 @@ public class Function4Test {
 
     // User strike counting and the 3-strike block 
 
-    void newAccountIsActiveWithNoStrikes() {
+    @Test
+    public void newAccountIsActiveWithNoStrikes() {
         assertEquals("Active", student.getAccountStatus());
         assertFalse(student.isBlocked());
         assertEquals(0, student.getActiveStrikes());
     }
 
-    void receivingAStrikeRaisesTheActiveCount() {
+    @Test
+    public void receivingAStrikeRaisesTheActiveCount() {
         giveStrike(student);
 
         assertEquals(1, student.getActiveStrikes());
         assertEquals(1, student.getStrikes().size());
     }
 
-    void twoStrikesDoNotBlockTheAccount() {
+    @Test
+    public void twoStrikesDoNotBlockTheAccount() {
         giveStrike(student);
         giveStrike(student);
 
@@ -144,7 +150,8 @@ public class Function4Test {
         assertFalse(student.isBlocked());
     }
 
-    void thirdStrikeBlocksTheAccount() {
+    @Test
+    public void thirdStrikeBlocksTheAccount() {
         giveStrike(student);
         giveStrike(student);
         giveStrike(student);
@@ -154,7 +161,8 @@ public class Function4Test {
         assertTrue(student.isBlocked());
     }
 
-    void removedStrikeNoLongerCounts() {
+    @Test
+    public void removedStrikeNoLongerCounts() {
         Strike first = giveStrike(student);
         giveStrike(student);
 
@@ -164,7 +172,8 @@ public class Function4Test {
         assertEquals(2, student.getStrikes().size()); // the record is kept, only its status changes
     }
 
-    void unblockAccountMakesTheAccountActiveAgain() {
+    @Test
+    public void unblockAccountMakesTheAccountActiveAgain() {
         student.blockAccount();
         assertTrue(student.isBlocked());
 
@@ -173,13 +182,15 @@ public class Function4Test {
         assertEquals("Active", student.getAccountStatus());
     }
 
-    void strikesBelongToOneUserOnly() {
+    @Test
+    public void strikesBelongToOneUserOnly() {
         giveStrike(student);
 
         assertEquals(0, mentor.getActiveStrikes());
     }
 
-    void strikeListCannotBeChangedFromOutside() {
+    @Test
+    public void strikeListCannotBeChangedFromOutside() {
         Strike strike = giveStrike(student);
 
         assertThrows(UnsupportedOperationException.class, () -> student.getStrikes().add(strike));
@@ -187,7 +198,8 @@ public class Function4Test {
 
     // Session.recordAttendance() who gets a strike 
 
-    void attendedSessionIssuesNoStrikes() {
+    @Test
+    public void attendedSessionIssuesNoStrikes() {
         session.recordAttendance("Attended", "Attended");
 
         assertEquals(0, student.getActiveStrikes());
@@ -197,21 +209,24 @@ public class Function4Test {
         assertEquals("Attended", session.getMentorAttendance());
     }
 
-    void studentWhoMissesGetsOneStrikeAndMentorGetsNone() {
+    @Test
+    public void studentWhoMissesGetsOneStrikeAndMentorGetsNone() {
         session.recordAttendance("Missed", "Attended");
 
         assertEquals(1, student.getActiveStrikes());
         assertEquals(0, mentor.getActiveStrikes());
     }
 
-    void mentorWhoMissesGetsOneStrikeAndStudentGetsNone() {
+    @Test
+    public void mentorWhoMissesGetsOneStrikeAndStudentGetsNone() {
         session.recordAttendance("Attended", "Missed");
 
         assertEquals(1, mentor.getActiveStrikes());
         assertEquals(0, student.getActiveStrikes());
     }
 
-    void bothMissingGivesEachOneStrike() {
+    @Test
+    public void bothMissingGivesEachOneStrike() {
         session.recordAttendance("Missed", "Missed");
 
         assertEquals(1, student.getActiveStrikes());
@@ -219,7 +234,8 @@ public class Function4Test {
         assertEquals(2, session.getStrikes().size());
     }
 
-    void strikeIsLinkedToTheRightUserAndSession() {
+    @Test
+    public void strikeIsLinkedToTheRightUserAndSession() {
         session.recordAttendance("Missed", "Attended");
 
         assertEquals(1, session.getStrikes().size());
@@ -227,7 +243,8 @@ public class Function4Test {
         assertEquals("Active", session.getStrikes().get(0).getStatus());
     }
 
-    void invalidAttendanceValueIsRejectedAndNothingChanges() {
+    @Test
+    public void invalidAttendanceValueIsRejectedAndNothingChanges() {
         assertThrows(IllegalArgumentException.class, () -> session.recordAttendance("Late", "Attended"));
         assertThrows(IllegalArgumentException.class, () -> session.recordAttendance("Attended", null));
 
@@ -236,21 +253,24 @@ public class Function4Test {
         assertEquals(0, mentor.getActiveStrikes());
     }
 
-    void attendanceCannotBeRecordedTwice() {
+    @Test
+    public void attendanceCannotBeRecordedTwice() {
         session.recordAttendance("Missed", "Attended");
 
         assertThrows(IllegalStateException.class, () -> session.recordAttendance("Attended", "Attended"));
         assertEquals(1, student.getActiveStrikes()); // no second strike
     }
 
-    void cancelledSessionCannotBeMarked() {
+    @Test
+    public void cancelledSessionCannotBeMarked() {
         session.setStatus("Cancelled");
 
         assertThrows(IllegalStateException.class, () -> session.recordAttendance("Missed", "Attended"));
         assertEquals(0, student.getActiveStrikes());
     }
 
-    void thirdMissedSessionBlocksTheStudent() {
+    @Test
+    public void thirdMissedSessionBlocksTheStudent() {
         missSession(true, false);
         missSession(true, false);
         assertFalse(student.isBlocked());
@@ -264,7 +284,8 @@ public class Function4Test {
 
     // Appeal submitting
 
-    void submittedAppealIsPendingAndStrikeStaysActive() {
+    @Test
+    public void submittedAppealIsPendingAndStrikeStaysActive() {
         Strike strike = giveStrike(student);
 
         Appeal appeal = submitAppeal(strike, "I was ill");
@@ -274,7 +295,8 @@ public class Function4Test {
         assertEquals(1, student.getActiveStrikes());
     }
 
-    void mentorCanAppealToo() {
+    @Test
+    public void mentorCanAppealToo() {
         Strike strike = giveStrike(mentor);
 
         Appeal appeal = submitAppeal(strike, "Family emergency");
@@ -282,7 +304,8 @@ public class Function4Test {
         assertEquals("Pending", appeal.getStatus());
     }
 
-    void appealNeedsAReason() {
+    @Test
+    public void appealNeedsAReason() {
         Strike strike = giveStrike(student);
 
         assertThrows(IllegalArgumentException.class, () -> submitAppeal(strike, ""));
@@ -290,14 +313,16 @@ public class Function4Test {
         assertThrows(IllegalArgumentException.class, () -> submitAppeal(strike, null));
     }
 
-    void onlyOnePendingAppealPerStrike() {
+    @Test
+    public void onlyOnePendingAppealPerStrike() {
         Strike strike = giveStrike(student);
         submitAppeal(strike, "First");
 
         assertThrows(IllegalStateException.class, () -> submitAppeal(strike, "Second"));
     }
 
-    void cannotAppealAStrikeThatIsAlreadyRemoved() {
+    @Test
+    public void cannotAppealAStrikeThatIsAlreadyRemoved() {
         Strike strike = giveStrike(student);
         strike.removeStrike();
 
@@ -306,7 +331,8 @@ public class Function4Test {
 
     // Administrator reviewing
 
-    void approvingRemovesTheStrike() {
+    @Test
+    public void approvingRemovesTheStrike() {
         Strike strike = giveStrike(student);
         Appeal appeal = submitAppeal(strike, "I was ill");
 
@@ -319,7 +345,8 @@ public class Function4Test {
         assertSame(admin, appeal.getReviewedBy());
     }
 
-    void rejectingKeepsTheStrikeActive() {
+    @Test
+    public void rejectingKeepsTheStrikeActive() {
         Strike strike = giveStrike(student);
         Appeal appeal = submitAppeal(strike, "Overslept");
 
@@ -330,7 +357,8 @@ public class Function4Test {
         assertEquals(1, student.getActiveStrikes());
     }
 
-    void verdictNeedsAJustification() {
+    @Test
+    public void verdictNeedsAJustification() {
         Appeal appeal = submitAppeal(giveStrike(student), "Reason");
 
         assertThrows(IllegalArgumentException.class, () -> admin.approveAppeal(appeal, ""));
@@ -338,7 +366,8 @@ public class Function4Test {
         assertEquals("Pending", appeal.getStatus());
     }
 
-    void appealCannotBeDecidedTwice() {
+    @Test
+    public void appealCannotBeDecidedTwice() {
         Appeal appeal = submitAppeal(giveStrike(student), "Reason");
         admin.rejectAppeal(appeal, "No");
 
@@ -346,7 +375,8 @@ public class Function4Test {
         assertEquals("Rejected", appeal.getStatus());
     }
 
-    void newAppealAllowedAfterRejection() {
+    @Test
+    public void newAppealAllowedAfterRejection() {
         Strike strike = giveStrike(student);
         admin.rejectAppeal(submitAppeal(strike, "First"), "No");
 
@@ -355,7 +385,8 @@ public class Function4Test {
         assertEquals("Pending", second.getStatus());
     }
 
-    void adminSeesOnlyPendingAppeals() {
+    @Test
+    public void adminSeesOnlyPendingAppeals() {
         Appeal decided = submitAppeal(giveStrike(student), "One");
         Appeal pending = submitAppeal(giveStrike(student), "Two");
         admin.rejectAppeal(decided, "No");
@@ -367,7 +398,8 @@ public class Function4Test {
 
     // Block and unblock through appeals
 
-    void approvedAppealBelowThreeUnblocksTheAccount() {
+    @Test
+    public void approvedAppealBelowThreeUnblocksTheAccount() {
         Strike first = giveStrike(student);
         giveStrike(student);
         giveStrike(student);
@@ -379,7 +411,8 @@ public class Function4Test {
         assertFalse(student.isBlocked());
     }
 
-    void rejectedAppealLeavesTheAccountBlocked() {
+    @Test
+    public void rejectedAppealLeavesTheAccountBlocked() {
         Strike first = giveStrike(student);
         giveStrike(student);
         giveStrike(student);
@@ -390,7 +423,8 @@ public class Function4Test {
     }
 
 
-    void fullFlowMissThreeSessionsGetBlockedAppealAndGetUnblocked() {
+    @Test
+    public void fullFlowMissThreeSessionsGetBlockedAppealAndGetUnblocked() {
         missSession(true, false);
         missSession(true, false);
         missSession(true, false);

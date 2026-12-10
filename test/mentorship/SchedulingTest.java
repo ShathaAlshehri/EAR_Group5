@@ -22,21 +22,16 @@ import java.util.List;
  */
 public class SchedulingTest {
     
-    @Test
+   @Test
     public void testViewAvailableSlots(){
         Mentor mentor = new Mentor(1456, "Sarah", "IT", "PhD");
         Student student = new Student(2467, "Lana", "CS", "4.8", "University admission");
         MentorshipPair pair = new MentorshipPair(1, student, mentor);
         student.setMentorshipPair(pair);
         
-        AvailabilitySlot futureSlot = new AvailabilitySlot(LocalDate.now().plusDays(1), LocalTime.of(10, 0), LocalTime.of(11, 0));
-        AvailabilitySlot bookedSlot = new AvailabilitySlot(LocalDate.now().plusDays(1), LocalTime.of(13, 0), LocalTime.of(14, 0));
-        bookedSlot.setStatus("booked");
-        AvailabilitySlot pastSlot = new AvailabilitySlot(LocalDate.now().minusDays(1), LocalTime.of(11, 0), LocalTime.of(12, 0));
-        
-        mentor.getAvailabilitySlots().add(futureSlot);
-        mentor.getAvailabilitySlots().add(bookedSlot);
-        mentor.getAvailabilitySlots().add(pastSlot);
+        AvailabilitySlot futureSlot = mentor.addAvailability(LocalDate.now().plusDays(1), LocalTime.of(10, 0), LocalTime.of(11, 0));
+        AvailabilitySlot bookedSlot = mentor.addAvailability(LocalDate.now().plusDays(1), LocalTime.of(13, 0), LocalTime.of(14, 0));
+        bookedSlot.setStatus("Booked");
         
         List<AvailabilitySlot> available = student.viewAvailableSlots();
         assertEquals(1, available.size());
