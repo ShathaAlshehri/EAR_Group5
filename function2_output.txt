@@ -1,0 +1,21 @@
+1--- Valid student views available slots
+Returned slots count: 2
+- 2026-12-11 | 10:00 - 11:00 | Available
+- 2026-12-12 | 13:00 - 14:00 | Available
+2--- mentor has no open slots
+cought expected exception: Your mentor has no open slots right now
+3--- Student with no assigned mentor views slots: 
+cought expected exception: You do not have an assigned mentor yet
+4--- Blooked student views slots: 
+cought expected exception: Your account is blocked
+5--- Valid student books an available future slot: 
+Student status: Scheduled
+Session status: Scheduled
+Slot 1 status after booking: Booked
+Pair session count: 1
+6--- Student tries to book an already booked slit: 
+cought expected exception: This slot was just taken, please pick another one
+7--- Student tries to book a slot in the past: 
+cought expected exception: You can not book a slot in the past
+8--- Blooked student tries to book
+cought expected exception: Your account is blocked
