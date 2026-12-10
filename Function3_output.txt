@@ -1,0 +1,23 @@
+=== 1. Testing canChange() ===
+More than 12 hours before session: true
+Less than 12 hours before session: false
+
+=== 2. Reschedule Denied (Less than 12 hours) ===
+Reschedule denied: Must be more than 12 hours before start time. Cutoff was: 2026-12-20T02:00
+
+=== 3. Reschedule Denied (Slot already booked) ===
+Reschedule denied: This time slot is already booked.
+
+=== 4. Successful Reschedule ===
+Session rescheduled successfully to 2026-12-22 at 16:00.
+Notification sent to both Sara and Dr. Ahmed.
+
+=== 5. Cancel Denied (Less than 12 hours) ===
+Cancellation denied: Must be more than 12 hours before start time. Cutoff was: 2026-12-22T04:00
+
+=== 6. Successful Cancel ===
+Session has been cancelled and the time slot is now available.
+Notification sent to both Sara and Dr. Ahmed.
+
+=== 7. Cancel Denied (Already Cancelled) ===
+Cancellation denied: Session is already cancelled.
