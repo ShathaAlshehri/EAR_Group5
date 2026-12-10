@@ -19,7 +19,7 @@ public class Mentor extends User {
         this.availabilitySlots = new ArrayList<>();
     }
     
-    public AvailabilitySlot setAvailability(LocalDate date, LocalTime startTime, LocalTime endTime) {
+    public AvailabilitySlot addAvailability(LocalDate date, LocalTime startTime, LocalTime endTime) {
         throw new UnsupportedOperationException("TODO");
     }
 

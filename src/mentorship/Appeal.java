@@ -13,7 +13,7 @@ public class Appeal {
         this.status = "Pending";
     }
     
-    public void submit() {
+    public void submitAppeal() {
         throw new UnsupportedOperationException("TODO");
     }
 
