@@ -6,13 +6,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Session {
-    private String status; // "Scheduled", "Cancelled", "Completed"
+    private String status; // (Scheduled, Cancelled, Completed)
     private String studentAttendance;
     private String mentorAttendance;
     
-    private MentorshipPair pair;    // MentorshipPair (1) has (*) Session
-    private AvailabilitySlot slot;  // Session (0..1) holds (1) AvailabilitySlot
-    private List<Strike> strikes;   // Session (1) causes (0..2) Strike
+    private MentorshipPair pair;    
+    private AvailabilitySlot slot;  
+    private List<Strike> strikes;   
     
     public Session(MentorshipPair pair, AvailabilitySlot slot) {
         this.pair = pair;
@@ -21,9 +21,31 @@ public class Session {
         this.strikes = new ArrayList<>();
     }
     public void recordAttendance(String studentAttendance, String mentorAttendance) {
-        throw new UnsupportedOperationException("TODO");
-    }
+        if (!"Scheduled".equals(status)) {
+            throw new IllegalStateException("Attendance can only be recorded for a scheduled session");
+        }
+        boolean studentValid = "Attended".equals(studentAttendance) || "Missed".equals(studentAttendance);
+        boolean mentorValid = "Attended".equals(mentorAttendance) || "Missed".equals(mentorAttendance);
+        if (!studentValid || !mentorValid) {
+            throw new IllegalArgumentException("Attendance must be \"Attended\" or \"Missed\"");
+        }
 
+        this.studentAttendance = studentAttendance;
+        this.mentorAttendance = mentorAttendance;
+
+        issueStrikeIfMissed(pair.getStudent(), studentAttendance);
+        issueStrikeIfMissed(pair.getMentor(), mentorAttendance);
+
+        this.status = "Completed";
+
+    }
+    private void issueStrikeIfMissed(User user, String attendance) {
+        if ("Missed".equals(attendance)) {
+            Strike strike = new Strike(user, LocalDateTime.now());
+            strikes.add(strike);
+            user.receiveStrike(strike); // adds the strike and blocks the account at 3
+        }
+    }
     public boolean canChange(LocalDateTime now) {
         //Cannot modify unscheduled session or session without date
         if (this.slot == null || !"Scheduled".equalsIgnoreCase(this.status)){
