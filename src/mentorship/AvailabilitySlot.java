@@ -15,16 +15,24 @@ public class AvailabilitySlot {
         this.endTime = endTime;
         this.status = "Available";
     }
-    public boolean overlapsWith(AvailabilitySlot other) {
-        throw new UnsupportedOperationException("TODO");
+    public boolean checkOverlap(AvailabilitySlot other) {
+        if(!date.equals(other.getDate())){
+            return false;
+        }
+        return startTime.isBefore(other.getEndTime())
+                && endTime.isAfter(other.getStartTime());
     }
 
-    public void markBooked() {
-        throw new UnsupportedOperationException("TODO");
+    public void markSlotBooked() {
+        if(status.equals("Booked")){
+            throw new IllegalStateException("Slot is already booked.");
+        }
+        
+        status = "Booked";
     }
 
-    public void release() {
-        throw new UnsupportedOperationException("TODO");
+    public void releaseSlot() {
+        status = "Available";
     }
 
     public LocalDate getDate() {
